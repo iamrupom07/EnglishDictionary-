@@ -28,19 +28,23 @@
       * {
         font-family: poppins;
       }
+      .active{
+        background-color: oklch(45% .24 277.023);
+        color: #ffffff;
+      }
     </style>
   </head>
   <body class="">
     <section class="bg-blue-100 border-b-1 border-b-gray-600">
-      <nav class="max-w-7xl m-auto p-4 flex justify-between">
+      <nav class="max-w-7xl m-auto p-4 flex justify-between max-sm:flex-col gap-2 ">
         <div class="nav-left">
-          <div class="nav-logo flex gap-2 items-center font-bold">
+          <div class="nav-logo flex gap-2 items-center font-bold max-sm:justify-center">
             <p>English</p>
             <img src="./assets/logo.png" alt="" />
             <p>জানালা</p>
           </div>
         </div>
-        <div class="nav-right flex gap-2">
+        <div class="nav-right flex gap-2 max-sm:justify-center">
           <button
             class="btn btn-outline hover:bg-blue-700 hover:text-white text-blue-700"
           >
@@ -62,11 +66,11 @@
 
     <section class="py-12">
       <div class="hero">
-        <div class="hero-content flex-col lg:flex-row-reverse w-full">
-          <div class="w-1/2">
+        <div class="hero-content flex-row-reverse w-full max-sm:flex-col">
+          <div class="w-1/2 max-sm:w-full">
             <img src="./assets/hero-student.png" class="w-full" />
           </div>
-          <div class="w-1/2">
+          <div class="w-1/2 max-sm:w-full">
             <h1 class="text-5xl font-bold">
               <span class="text-blue-500">English</span> is Easy!!
             </h1>
@@ -89,56 +93,70 @@
       </div>
     </section>
 
-    <section class="py-12">
+    <section class="py-12" id="lessonContainer">
       <div class="max-w-7xl m-auto">
         <div>
           <p class="py-12 text-5xl font-bold text-center">
             <span class="text-blue-500">Let's</span> Learn Vocabularies
           </p>
         </div>
-        <div class="flex gap-4 justify-center pb-12">
-          <button
-            class="btn btn-outline hover:bg-blue-700 hover:text-white text-blue-700"
-          >
-            <i class="fa-solid fa-book-open"></i>Lesson 1
-          </button>
-          <button
-            class="btn btn-outline hover:bg-blue-700 hover:text-white text-blue-700"
-          >
-            <i class="fa-solid fa-book-open"></i>Lesson 2
-          </button>
-          <button
-            class="btn btn-outline hover:bg-blue-700 hover:text-white text-blue-700"
-          >
-            <i class="fa-solid fa-book-open"></i>Lesson 3
-          </button>
-          <button
-            class="btn btn-outline hover:bg-blue-700 hover:text-white text-blue-700"
-          >
-            <i class="fa-solid fa-book-open"></i>Lesson 4
-          </button>
-          <button
-            class="btn btn-outline hover:bg-blue-700 hover:text-white text-blue-700"
-          >
-            <i class="fa-solid fa-book-open"></i>Lesson 5
-          </button>
-          <button
-            class="btn btn-outline hover:bg-blue-700 hover:text-white text-blue-700"
-          >
-            <i class="fa-solid fa-book-open"></i>Lesson 6
-          </button>
-          <button
-            class="btn btn-outline hover:bg-blue-700 hover:text-white text-blue-700"
-          >
-            <i class="fa-solid fa-book-open"></i>Lesson 7
-          </button>
+        <div class="flex gap-4 justify-center pb-12 flex-wrap" id="levels" >
+       
         </div>
+        <section id="loading-Container" class="flex justify-center items-center py-10 hidden"> 
+          <span class="loading loading-dots loading-xl "></span>
+        </section>
 
-        <div class="text-center p-12 bg-gray-100 space-y-2 rounded-2xl">
+
+          <section class="pb-10 flex justify-center items-center">
+          <div class="join">
+    <div>
+      <label class="input validator join-item">
+  
+        <input type="text" placeholder="Type your word" id="input-search" required />
+      </label>
+      
+    </div>
+    <button class="btn btn-neutral join-item" id="btn-search">Search</button>
+  </div>
+        </section>
+
+        <div class=" text-center p-12 bg-gray-100 space-y-2 rounded-2xl" id="defult">
           <p>আপনি এখনো কোন Lesson Select করেন ন</p>
           <p class="text-3xl font-bold">একটি Lesson Select করুন।</p>
         </div>
+
+      
+
+          <div class="text-center p-12 bg-gray-100 space-y-2 rounded-2xl my-3 hidden" id="lesson">
+               <section class="grid grid-cols-3 grid-rows-2 gap-5 max-sm:grid-cols-1" id="cards">
+               
+             
+            </section>
+
+        </div>    
+
+ 
       </div>
+
+
+<!-- Open the modal using ID.showModal() method -->
+<dialog id="word_modal" class="modal modal-bottom sm:modal-middle">
+  <div class="modal-box">
+    <div id="details-Container"></div>
+    <div class="modal-action">
+      <form method="dialog">
+        <!-- if there is a button in form, it will close the modal -->
+        <button class="btn">Close</button>
+      </form>
+    </div>
+  </div>
+</dialog>
+      <!-- card part  -->
+
+        
+      </div>
+
     </section>
 
     <section class="py-12">
@@ -215,7 +233,7 @@
 
     <footer>
       <section class="py-12">
-        <nav class="max-w-7xl m-auto p-4 flex justify-between">
+        <nav class="max-w-7xl m-auto p-4 flex justify-between max-sm:flex-col gap-2">
           <div class="nav-left">
             <div class="nav-logo flex gap-2 items-center font-bold text-2xl">
               <p>English</p>
